@@ -1,0 +1,628 @@
+@charset "UTF-8";
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background-color: #f8f9fa;
+  margin: 0;
+  padding: 0;
+}
+
+#header-container {
+  position: relative;
+  z-index: 20;
+}
+
+/* --- ヘッダー全体 --- */
+.cune-header {
+  position: relative;
+  background-color: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  overflow: visible;
+  user-select: none;
+  width: 100%;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+/* --- 斜め装飾--- */
+.paint-decoration-left, .paint-decoration-right {
+  position: absolute;
+  width: 160px;
+  height: 80px;
+  pointer-events: none;
+  z-index: 1;
+}
+.paint-decoration-left {
+  top: 0;
+  left: 0;
+}
+.paint-decoration-right {
+  bottom: 0;
+  right: 0;
+}
+
+/* SVG内パーツのカラー */
+.paint-pink { stroke: #FF5093; opacity: 0.85; }
+.paint-blue { stroke: #6C82EC; opacity: 0.9; }
+.dot-purple { fill: #C084FC; opacity: 0.6; }
+.dot-pink-1 { fill: #F472B6; opacity: 0.5; }
+.dot-indigo { fill: #818CF8; opacity: 0.6; }
+.dot-pink-2 { fill: #F472B6; opacity: 0.7; }
+
+/* --- ヘッダー メインレイアウト --- */
+.cune-header-container {
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  height: 5rem; /* h-20 */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@media (min-width: 640px) {
+  .cune-header-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* --- ロゴ --- */
+.asoviva_logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 105px;
+  height: 30px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  z-index: 10;
+}
+
+/* --- ナビゲーションメニュー --- */
+.cune-nav {
+  display: none; /* デフォルト非表示 */
+}
+
+@media (min-width: 1024px) {
+  .cune-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 0%;
+    padding-left: 7.5rem;
+    padding-right: 1rem;
+    height: 100%;
+  }
+}
+
+.cune-nav-list {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+.nav-item {
+  color: #2b2f38;
+  font-weight: 700;
+  font-size: 0.925rem;
+  letter-spacing: 0.02em;
+  transition: color 0.2s ease, opacity 0.2s ease;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.nav-item:hover {
+  color: #000000;
+  opacity: 0.8;
+}
+
+/* メニュー間の縦区切り線 */
+.nav-divider {
+  width: 1px;
+  height: 16px;
+  background-color: #dddddd;
+  margin: 0 1rem;
+  list-style: none;
+}
+
+/* --- メガメニュー関連（ホバーが途切れない設定） --- */
+.has-megamenu {
+  position: static;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+
+.has-megamenu > .nav-item {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.mega-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: #f4f7fb;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04);
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+  z-index: 100;
+  padding: 3rem 0;
+}
+
+@media (min-width: 1024px) {
+  .has-megamenu:hover .mega-menu,
+  .has-megamenu.is-active .mega-menu {
+    display: block;
+  }
+}
+
+
+.mega-menu::before {
+  content: "";
+  position: absolute;
+  top: -15px;
+  left: 0;
+  width: 100%;
+  height: 15px;
+  background: transparent;
+}
+
+.mega-menu-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6rem;
+}
+
+.mega-menu-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 1.25rem 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #111827;
+  letter-spacing: 0.05em;
+}
+
+.mega-menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.mega-menu-list a {
+  color: #4b5563;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+  display: inline-block;
+}
+
+.mega-menu-list a:hover {
+  color: #1d4ed8;
+}
+
+/* --- 右側アクションエリア（検索＆SNS） --- */
+.cune-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .cune-actions {
+    gap: 1rem;
+  }
+}
+
+/* 検索ピル型ボタン */
+.search-btn {
+  background-color: #2b3240;
+  color: #ffffff;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  padding: 0.625rem 1.25rem;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+}
+.search-btn:hover {
+  background-color: #1e2430;
+}
+
+.search-text {
+  letter-spacing: 0.05em;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+@media (min-width: 640px) {
+  .search-text {
+    font-size: 0.875rem;
+  }
+}
+
+.icon-xs {
+  font-size: 0.75rem;
+}
+
+#searchArrow {
+  font-size: 10px;
+}
+
+/* Twitter (X) 丸型ボタン */
+.twitter-btn {
+  background-color: #1da1f2;
+  color: #ffffff;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  text-decoration: none;
+}
+
+@media (min-width: 640px) {
+  .twitter-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+
+.twitter-btn:hover {
+  opacity: 0.9;
+  transform: scale(1.05);
+}
+
+.twitter-icon {
+  font-size: 1rem;
+}
+
+@media (min-width: 640px) {
+  .twitter-icon {
+    font-size: 1.125rem;
+  }
+}
+
+
+.main_visual_content {
+  position: relative;
+  z-index: 10;
+  color: #ffffff;
+  text-align: center;
+  padding: 0 1rem;
+}
+
+
+/* ==========================================
+   メインビジュアル & 1200x500バナーカルーセル
+   ========================================== */
+.main_visual {
+  position: relative;
+  isolation: isolate;
+  z-index: 0;
+  width: 100%;
+  min-height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px 60px;
+  overflow: hidden;
+  background: #fdfdff;
+}
+
+.bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+/* カルーセル全体ラッパー */
+.asoviva-hero-wrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1200px; /* バナーの基準幅に合わせて調整 */
+  margin: 0 auto;
+}
+
+/* 左右のドット装飾 */
+.deco-dots {
+  position: absolute;
+  width: 72px;
+  height: 140px;
+  background-image: radial-gradient(#ff5093 2px, transparent 2px);
+  background-size: 12px 12px;
+  opacity: 0.25;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.deco-dots-left {
+  left: -40px;
+  top: 25%;
+}
+
+.deco-dots-right {
+  right: -40px;
+  top: 15%;
+  background-image: radial-gradient(#6c82ec 2px, transparent 2px);
+}
+
+/* 1200x500px (アスペクト比 12:5) のメインバナー枠 */
+.poster-hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 12 / 5;
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(43, 50, 64, 0.14);
+}
+
+.carousel-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* スライド */
+.carousel-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.01);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              visibility 0.6s;
+}
+
+.carousel-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+  z-index: 2;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 1枚目カンプの右端にある縦書き告知タブ（オリジナルデザイン） */
+.vertical-notice-tab {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  background: linear-gradient(135deg, #ff5093, #6c82ec);
+  color: #ffffff;
+  padding: 16px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-decoration: none;
+  border-radius: 6px 0 0 6px;
+  box-shadow: -4px 4px 15px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  opacity: 0.92;
+}
+
+.vertical-notice-tab:hover {
+  transform: translateY(-50%) translateX(-4px);
+  opacity: 1;
+}
+
+.vertical-notice-tab i {
+  writing-mode: horizontal-tb;
+  font-size: 10px;
+}
+
+/* スライド内の右下情報カード（バナーと干渉しないようスタイリッシュに配置） */
+.slide-caption-card {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 20px;
+  background: rgba(34, 38, 46, 0.85);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+  text-decoration: none;
+  border-left: 4px solid #ff5093;
+  border-radius: 4px;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.slide-caption-card:hover {
+  background: rgba(255, 80, 147, 0.95);
+  transform: translateY(-2px);
+}
+
+.slide-caption-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.slide-caption-sub {
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.slide-caption-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+/* 矢印ボタン */
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 7;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.9);
+  color: #2b3240;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.poster-hero:hover .carousel-arrow {
+  opacity: 1;
+}
+
+.carousel-arrow:hover {
+  background: #ff5093;
+  color: #ffffff;
+}
+
+.carousel-arrow.prev {
+  left: 16px;
+}
+
+.carousel-arrow.next {
+  right: 54px; /* 右側の縦書きタブを避ける余白 */
+}
+
+/* ==========================================
+   下部：01〜11 ナンバーインジケーター
+   ========================================== */
+.number-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.num-btn {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  color: #646b78;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s ease;
+}
+
+.num-btn:hover {
+  color: #ff5093;
+}
+
+.num-btn.is-active {
+  color: #1f242d;
+}
+
+/* アクティブ時の円形プログレスリング */
+.num-progress-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.num-progress-ring circle {
+  fill: none;
+  stroke: #ff5093;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 100.5; /* 2 * π * 16 */
+  stroke-dashoffset: 100.5;
+  opacity: 0;
+}
+
+.num-btn.is-active .num-progress-ring circle {
+  opacity: 1;
+  animation: progressCircle var(--autoplay-duration, 5000ms) linear forwards;
+}
+
+.asoviva-hero-wrapper.is-paused .num-btn.is-active .num-progress-ring circle {
+  animation-play-state: paused;
+}
+
+@keyframes progressCircle {
+  from {
+    stroke-dashoffset: 100.5;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 768px) {
+  .vertical-notice-tab {
+    display: none; /* スマホでは非表示にしてすっきりさせる */
+  }
+  .carousel-arrow.next {
+    right: 16px;
+  }
+  .number-nav {
+    gap: 4px;
+  }
+  .num-btn {
+    width: 30px;
+    height: 30px;
+    font-size: 10px;
+  }
+}
